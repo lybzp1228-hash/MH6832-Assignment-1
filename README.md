@@ -1,10 +1,8 @@
 # MH6832 Assignment 1 — Portfolio optimization in a binomial market
 
-Deadline: **2026-12-07 00:00 Singapore time (UTC+8)**, midnight ending Sunday 6 December.
-
 ## Setup
 
-Tested with **CPython 3.13.7**, NumPy 2.5.3, Matplotlib 3.11.2 on Windows. Versions are also recorded in `results/validation_reproducibility.json`; `requirements.txt` pins both direct dependencies and all supporting packages from the freshly installed test environment. No input files, internet connection, external data, SciPy, or notebook are needed to run the three tasks after installing the dependencies.
+Tested with **CPython 3.13.7**, NumPy 2.5.3, Matplotlib 3.11.2 on Windows. `requirements.txt` pins the dependencies. No input files, internet connection, external data, SciPy, or notebook are needed to run the three tasks after installing the dependencies.
 
 Open a terminal **in this repository directory**. Install Python 3.13, then:
 
@@ -17,7 +15,7 @@ On macOS/Linux replace `.venv\Scripts\python.exe` in all commands with `.venv/bi
 
 ## Exact commands to reproduce each task
 
-Each command works independently, without executing the other tasks first. Keep all three `.py` files together: Task 1 contains the shared market implementation; Task 2 imports it; Task 3 imports both. No task reads the bundled results to compute its answers.
+Each command works independently, without executing the other tasks first. Keep all three `.py` files together: Task 1 contains the shared market implementation; Task 2 imports it; Task 3 imports both. Each script generates its own outputs.
 
 ```text
 .venv\Scripts\python.exe task1.py --out results
@@ -59,45 +57,4 @@ Expected final gaps: `0.1036949174`, `0.5914696811`, `1.8209725393`. Greedy acti
 
 Table 2 uses 10,000 **fresh** episodes per final policy from 20, with independent seeds 683211 (ES) and 683212 (ε=0.05). Expected rows `(low, high, mean weeks)` are `(0.0008,0.9992,24.6063)` and `(0.0009,0.9991,21.7069)`. This simulation retains exploration for ε=0.05. Lower exits are rare: their difference is within sampling noise. Exact absorbing-chain results and simulation standard errors are in `task3.json`; assertions compare them within six standard errors.
 
-## Verification and a fresh reproduction
-
-The default Task 3 command also generates `validation_math.json` with:
-
-- An independently written scalar enumeration of transition probabilities and rewards, checking the vectorized environment to `1e-13`.
-- Boundary, unrounded-reward and reachable-High checks, theoretical mean/variance checks, and a repeated-pair first-visit example.
-- Re-evaluation of every frozen MC checkpoint, feasible-action checks and exact exit diagnostics.
-- Initial-policy pilot: 1,000 episodes, seed 683200, mean 14.785 weeks, max 35.
-- Exact optimization within each fixed-ε policy class, as a post-training diagnostic only: values 9.3080684118 and 8.1054441258. These separate persistent exploration cost from finite-training error.
-
-To reproduce into a **new** folder, independently of the bundled figures:
-
-```text
-.venv\Scripts\python.exe task1.py --out reproduced
-.venv\Scripts\python.exe task2.py --out reproduced
-.venv\Scripts\python.exe task3.py --out reproduced
-```
-
-Compare the JSON and CSV files, and the three PDF figures, with `results/`. `results/validation_reproducibility.json` records two independent empty-folder runs of each task and their SHA-256 hashes. `results/validation_fresh_environment.json` records two further runs per task in a new virtual environment installed through pip. All generated task outputs matched byte-for-byte, including plots. On another operating system, library build or font installation, plot bytes and last-bit linear algebra results can differ: compare numeric values at `2e-9` accuracy for VI/PI and `1e-8` for checkpoint values, not arbitrary PDF metadata. Identical sampled outcomes require the tested Python/NumPy versions, seeds and unchanged random-call order.
-
-## Compile the report
-
-`report.tex` uses the supplied LaTeX template's document class, font size, margins, title and section structure, with prompts replaced and plots sized to fit two pages. All numbers refer to the generated files. The report is already compiled as `report.pdf`.
-
-After generating the figures, compile from this directory with either:
-
-```text
-tectonic report.tex
-```
-
-or:
-
-```text
-pdflatex -interaction=nonstopmode -halt-on-error report.tex
-pdflatex -interaction=nonstopmode -halt-on-error report.tex
-```
-
-Tectonic 0.17.0 was used for the supplied PDF; first use needs internet to fetch LaTeX packages. A normal TeX Live/MiKTeX installation or Overleaf can also compile it. Recheck the two-page limit after editing. The included Chinese study guide is for understanding and is **not** part of the two-page report.
-
-## Submission
-
-Upload these files to your own GitHub repository, make sure the instructor can access it, and submit its URL plus `report.pdf` to NTULearn before the deadline. Keep the three task files together. This package has not been published to GitHub or submitted to NTULearn. The report Remark is `None.` because no other student's work was used.
+**Automatic checks.** Task 2 checks that policy and value iteration agree within the stated tolerance. Task 3 writes `results/validation_math.json` with checks for market transitions, first-visit updates and frozen-policy values. It also checks the simulated exit statistics against exact results.
