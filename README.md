@@ -2,13 +2,13 @@
 
 ## Setup
 
-Tested with **CPython 3.13.7**, NumPy 2.5.3, Matplotlib 3.11.2 on Windows. `requirements.txt` pins the dependencies. No input files, internet connection, external data, SciPy, or notebook are needed to run the three tasks after installing the dependencies.
+Tested with **CPython 3.13.7**, NumPy 2.5.3, Matplotlib 3.11.2 on Windows. No input files, internet connection, external data, SciPy, or notebook are needed to run the three tasks after installing the dependencies.
 
 Open a terminal **in this repository directory**. Install Python 3.13, then:
 
 ```text
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install numpy==2.5.3 matplotlib==3.11.2
 ```
 
 On macOS/Linux replace `.venv\Scripts\python.exe` in all commands with `.venv/bin/python` (create the environment with `python3.13 -m venv .venv`).
